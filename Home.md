@@ -6,5 +6,6 @@ We recommend using the [docker-migrid](https://github.com/ucphhpc/docker-migrid)
 
 
 1. [[Getting Started|GettingStarted]]
-2. [[User Management|UserManagement]]
-3. [[Requesting Features & Reporting Bugs|UsingIssues]]
+2. [[Site Customization|SiteCustomization]]
+3. [[User Management|UserManagement]]
+4. [[Requesting Features & Reporting Bugs|UsingIssues]]
