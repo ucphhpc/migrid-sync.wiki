@@ -109,7 +109,7 @@ As an example the command to inform John and the server admins about his account
 ## Renewing User Passwords
 Given using a single sign-on provider for internal users, say students or employees at a university, will renew their passwords through the single sign-on provider.
 
-When using MiGrid's authentication for external users, the external users can request a new password through the "Forgot Password?" link found https://ext.example.edu.
+When using MiGrid's authentication for external users, the external users can request a new password through the "Forgot Password?" link found at login page, e.g. https://ext.example.edu.
 Currently, site operators will have to accept/reject these password renewal requests manually. In future versions, it is possible to make this process fully automated.   
 
 ## Send Expire Warning
