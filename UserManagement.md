@@ -189,7 +189,7 @@ Sites can run a simple collection of stat extraction commands weekly with the `u
 
 
 ## VGrid / Workgroup Owner Access
-On high server load the internal VGrid/Workgroup cache may sometimes go out of sync and result in lost admin links for certain VGrid / Workgroup owners. It's a known bug but until it gets fixed the easiest way to fix such issues is to have the owner manually open the admin URL and use the Repair-button at the bottom of that page. The admin page URL for the Workgroup called VGRIDNAME on the _example.com_ migrid instance is https://example.edu/wsgi-bin/adminvgrid.py?vgrid_name=VGRIDNAME .
+On high server load the internal VGrid/Workgroup cache may sometimes go out of sync and result in lost admin links for certain VGrid / Workgroup owners ([[Issue #121|https://github.com/ucphhpc/migrid-sync/issues/121]]). It's a known bug but until it gets fixed the easiest way to fix such issues is to have the owner manually open the admin URL and use the Repair-button at the bottom of that page as described there.
 
 
 Alternatively the same can be done by a site operator using the corresponding underlying backend command on the site frontend.
