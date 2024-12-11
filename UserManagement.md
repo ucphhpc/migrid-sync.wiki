@@ -210,6 +210,7 @@ cd ~/mig/cgi-bin && \
 
 ## VGrid / Workgroup administration of Ownership/Membership
 Owners of a workgroup, who has departed can be replaced by operators using add/remove commands.
+**Note!** The add command requires an existing owner, so do not leave the workgroup without an owner. Simple add a new owner before removing the old.
 
 The following emulates Geoffrey adding Demis as owner to his workgroup.
 ```
