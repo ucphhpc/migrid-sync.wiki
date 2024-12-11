@@ -200,7 +200,7 @@ The following emulates Geoffrey adding Demis as owner to his _alphago_ VGrid/Wor
 ```
 cd ~/mig/cgi-bin && \
     python fakecgi.py 'addvgridowner.py' POST \
-    'vgrid_name=alphago;cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu;rank=1' \
+    'vgrid_name=alphago&cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu&rank=1' \
     '/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' 'geoffrey.hinton@dl.example.edu' \ 
     localhost true
 ```
@@ -210,13 +210,13 @@ Correspondingly, the following emulates Demis removing Geoffrey as owner of thei
 ```
 cd ~/mig/cgi-bin && \
     python fakecgi.py 'rmvgridowner.py' POST \
-    'vgrid_name=alphago;cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' \
+    'vgrid_name=alphago&cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' \
     '/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu' 'demis.hassabis@go.example.edu' \ 
     localhost true
 ```
 Also note, it is possible to replace `vgridowner.py` with `vgridmember.py` in both examples above, in order to do similar administration of VGrid/Workgroup members instead of owners.
 
-Removing the last owner of a VGrid/Workgroup results in the VGrid/Workgroup and all the associated data being deleted. The last owner to remove herself is **always** explicitly prompted to accept that as part of the removal. Operators can also emulate that prompt response by adding a _force_ flag to the command query e.g. by prepending `flags=f;` before `vgrid_name=...` above. 
+Removing the last owner of a VGrid/Workgroup results in the VGrid/Workgroup and all the associated data being deleted. The last owner to remove herself is **always** explicitly prompted to accept that as part of the removal. Operators can also emulate that prompt response by adding a _force_ flag to the command query e.g. by prepending `flags=f&` before `vgrid_name=...` above. 
 
 
 ## VGrid / Workgroup Owner Access Issues
