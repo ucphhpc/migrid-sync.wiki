@@ -207,3 +207,25 @@ cd ~/mig/cgi-bin && \
   python fakecgi.py 'vgridman.py' GET 'operation=showlist' \
     '/C=DK/ST=NA/L=NA/O=NBI/OU=NA/CN=Niels Bohr/emailAddress=niels.bohr@nbi.example.edu'
 ```
+
+## VGrid / Workgroup administration of Ownership/Membership
+Owners of a workgroup, who has departed can be replaced by operators using add/remove commands.
+
+The following emulates Geoffrey adding Demis as owner to his workgroup.
+```
+cd ~/mig/cgi-bin && \
+    python fakecgi.py 'addvgridowner.py' POST \
+    'vgrid_name=alphago;cert_id=/C=UK/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu;rank=1' \
+    '/C=UK/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' 'geoffrey.hinton@dl.example.edu' \ 
+    localhost true
+```
+
+Correspondingly, the following emulates Demis removing Geoffrey as owner of the workgroup.
+```
+cd ~/mig/cgi-bin && \
+    python fakecgi.py 'rmvgridowner.py' POST \
+    'vgrid_name=brichccs;cert_id=/C=UK/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' \
+    '/C=UK/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu' 'demis.hassabis@go.example.edu' \ 
+    localhost true
+```
+Also note, it is possible to replace `vgridowner` with `vgridmember` in both examples above, in order to do similar operations on users instead of owners.
