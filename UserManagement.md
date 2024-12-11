@@ -188,7 +188,38 @@ To reset the twofactor key using a random seed and default interval:
 Sites can run a simple collection of stat extraction commands weekly with the `usagestats.py` script. It looks up disk use, counts users and workgroups, with guesstimates on the number of recent changes and user affiliation.
 
 
-## VGrid / Workgroup Owner Access
+## VGrid / Workgroup administration of Ownership/Membership
+VGrids/Workgroups are fundamentally user managed and all management of them should really be handled by the relevant _owner_ users. The creator of a VGrid/Workgroup automatically becomes owner and can therefore manage access from corresponding the VGrid/Workgroup administration page. 
+Documentation, data management initiatives and support need to clearly point that user responsibility out to always have users set up one or more co-owners to prevent loss of access in case the original owner leaves. 
+
+In emergency cases where all active owners of a VGrid/Workgroup have already left the ownership can still be replaced by operators using add/remove owner commands on the command line.
+
+**NOTE** The add command checks that it is run on behalf on an existing owner, so the process is always to add new owners as an existing one before removing any old stale ones. Existing owners can be looked up by operators in the `state/vgrid_home/VGRIDNAME/owners` file if needed.
+
+The following emulates Geoffrey adding Demis as owner to his _alphago_ VGrid/Workgroup.
+```
+cd ~/mig/cgi-bin && \
+    python fakecgi.py 'addvgridowner.py' POST \
+    'vgrid_name=alphago;cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu;rank=1' \
+    '/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' 'geoffrey.hinton@dl.example.edu' \ 
+    localhost true
+```
+the `rank` argument can be used to specify the owner ordering in cases where it matters e.g. because the VGrid/Workgroup settings limit certain operations to the first `N` owners.
+
+Correspondingly, the following emulates Demis removing Geoffrey as owner of their _alphago_ VGrid/Workgroup.
+```
+cd ~/mig/cgi-bin && \
+    python fakecgi.py 'rmvgridowner.py' POST \
+    'vgrid_name=alphago;cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' \
+    '/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu' 'demis.hassabis@go.example.edu' \ 
+    localhost true
+```
+Also note, it is possible to replace `vgridowner.py` with `vgridmember.py` in both examples above, in order to do similar administration of VGrid/Workgroup members instead of owners.
+
+Removing the last owner of a VGrid/Workgroup results in the VGrid/Workgroup and all the associated data being deleted. The last owner to remove herself is **always** explicitly prompted to accept that as part of the removal. Operators can also emulate that prompt response by adding a _force_ flag to the command query e.g. by prepending `flags=f;` before `vgrid_name=...` above. 
+
+
+## VGrid / Workgroup Owner Access Issues
 On high server load the internal VGrid/Workgroup cache may sometimes go out of sync and result in lost admin links for certain VGrid / Workgroup owners ([[Issue #121|https://github.com/ucphhpc/migrid-sync/issues/121]]). It's a known bug but until it gets fixed the easiest way to fix such issues is to have the owner manually open the admin URL and use the Repair-button at the bottom of that page as described there.
 
 
@@ -207,26 +238,3 @@ cd ~/mig/cgi-bin && \
   python fakecgi.py 'vgridman.py' GET 'operation=showlist' \
     '/C=DK/ST=NA/L=NA/O=NBI/OU=NA/CN=Niels Bohr/emailAddress=niels.bohr@nbi.example.edu'
 ```
-
-## VGrid / Workgroup administration of Ownership/Membership
-Owners of a workgroup, who has departed can be replaced by operators using add/remove commands.
-**Note!** The add command requires an existing owner, so do not leave the workgroup without an owner. Simple add a new owner before removing the old.
-
-The following emulates Geoffrey adding Demis as owner to his workgroup.
-```
-cd ~/mig/cgi-bin && \
-    python fakecgi.py 'addvgridowner.py' POST \
-    'vgrid_name=alphago;cert_id=/C=UK/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu;rank=1' \
-    '/C=UK/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' 'geoffrey.hinton@dl.example.edu' \ 
-    localhost true
-```
-
-Correspondingly, the following emulates Demis removing Geoffrey as owner of the workgroup.
-```
-cd ~/mig/cgi-bin && \
-    python fakecgi.py 'rmvgridowner.py' POST \
-    'vgrid_name=brichccs;cert_id=/C=UK/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' \
-    '/C=UK/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu' 'demis.hassabis@go.example.edu' \ 
-    localhost true
-```
-Also note, it is possible to replace `vgridowner` with `vgridmember` in both examples above, in order to do similar operations on users instead of owners.
