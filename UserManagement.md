@@ -199,20 +199,20 @@ In emergency cases where all active owners of a VGrid/Workgroup have already lef
 The following emulates Geoffrey adding Demis as owner to his _alphago_ VGrid/Workgroup.
 ```
 cd ~/mig/cgi-bin && \
-    python fakecgi.py 'addvgridowner.py' POST \
-    'vgrid_name=alphago&cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu&rank=1' \
-    '/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' 'geoffrey.hinton@dl.example.edu' \ 
-    localhost true
+python fakecgi.py 'addvgridowner.py' POST \
+'vgrid_name=alphago&cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu&rank=1' \
+'/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' 'geoffrey.hinton@dl.example.edu' \ 
+localhost true && cd
 ```
 the `rank` argument can be used to specify the owner ordering in cases where it matters e.g. because the VGrid/Workgroup settings limit certain operations to the first `N` owners.
 
 Correspondingly, the following emulates Demis removing Geoffrey as owner of their _alphago_ VGrid/Workgroup.
 ```
 cd ~/mig/cgi-bin && \
-    python fakecgi.py 'rmvgridowner.py' POST \
-    'vgrid_name=alphago&cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' \
-    '/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu' 'demis.hassabis@go.example.edu' \ 
-    localhost true
+python fakecgi.py 'rmvgridowner.py' POST \
+'vgrid_name=alphago&cert_id=/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Geoffrey Hinton/emailAddress=geoffrey.hinton@dl.example.edu' \
+'/C=GB/ST=NA/L=NA/O=DEEPMIND/OU=NA/CN=Demis Hassabis/emailAddress=demis.hassabis@go.example.edu' 'demis.hassabis@go.example.edu' \ 
+localhost true && cd
 ```
 Also note, it is possible to replace `vgridowner.py` with `vgridmember.py` in both examples above, in order to do similar administration of VGrid/Workgroup members instead of owners.
 
@@ -227,14 +227,14 @@ Alternatively the same can be done by a site operator using the corresponding un
 In a fictive case for the Quantum workgroup of user `/C=DK/ST=NA/L=NA/O=NBI/OU=NA/CN=Niels Bohr/emailAddress=niels.bohr@nbi.example.edu` it can be done with the command:
 ```bash
 cd ~/mig/cgi-bin && \
-  python fakecgi.py 'updatevgrid.py' POST 'vgrid_name=Quantum' \
-    '/C=DK/ST=NA/L=NA/O=NBI/OU=NA/CN=Niels Bohr/emailAddress=niels.bohr@nbi.example.edu' \
-    'niels.bohr@nbi.example.edu' localhost true
+python fakecgi.py 'updatevgrid.py' POST 'vgrid_name=Quantum' \
+'/C=DK/ST=NA/L=NA/O=NBI/OU=NA/CN=Niels Bohr/emailAddress=niels.bohr@nbi.example.edu' \
+'niels.bohr@nbi.example.edu' localhost true && cd
 ```
 
 Afterwards operators can inspect the output of the `vgridman.py` backend for the user to verify the link is restored.
 ```bash
 cd ~/mig/cgi-bin && \
-  python fakecgi.py 'vgridman.py' GET 'operation=showlist' \
-    '/C=DK/ST=NA/L=NA/O=NBI/OU=NA/CN=Niels Bohr/emailAddress=niels.bohr@nbi.example.edu'
+python fakecgi.py 'vgridman.py' GET 'operation=showlist' \
+'/C=DK/ST=NA/L=NA/O=NBI/OU=NA/CN=Niels Bohr/emailAddress=niels.bohr@nbi.example.edu' && cd
 ```
