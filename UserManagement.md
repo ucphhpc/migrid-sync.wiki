@@ -188,6 +188,27 @@ To reset the twofactor key using a random seed and default interval:
 Sites can run a simple collection of stat extraction commands weekly with the `usagestats.py` script. It looks up disk use, counts users and workgroups, with guesstimates on the number of recent changes and user affiliation.
 
 
+## Commands on Behalf of Users
+Certain operations are not explicitly exposed as management commands as in the above examples, but for several cases an operator can still effectively _emulate_ user actions to achieve additional results by executing the `fakecgi.py` helper on the site frontend. In that way it is possible e.g. to clean up on behalf of a user that left the organization and now is unreachable or to assist users in complicated support cases where the required user actions are tricky to explain and follow. 
+
+**IMPORTANT**: Running actions on behalf of users obviously comes with some ethical considerations and security implications so site operators should at least discuss and, better, formalize rules about all such use in a proper site operator policy.
+
+The general structure of the `fakecgi.py` helper calls is outlined in the usage help shown when called without arguments:
+```
+Usage: mig/cgi-bin/fakecgi.py SCRIPT [METHOD] [QUERY] [RUNAS] [REMOTE_USER] [REMOTE_ADDR] [AUTO_CSRF]
+```
+where 
+ * `SCRIPT` is the filename in cgi-bin to run as if user accessed `/cgi-bin/SCRIPT` on the web interface
+ * `METHOD` is the HTTP method (`GET`, `POST`) to use
+ * `QUERY` is the optional query string for the `SCRIPT` as in `/cgi-bin/SCRIPT?QUERY`
+ * `RUNAS` is the user ID of the user on behalf of whom to run the script
+ * `REMOTE_USER` is the short form remote user ID associated with `RUNAS` (e.g. email or IDP alias)
+ * `REMOTE_ADDR` is the host or address to emulate as source of the request
+ * `AUTO_CSRF` is a simple boolean (true or false) to automatically inject any required CSRF tokens
+
+Actual use cases are included in the following sections and include examples of the format and values.
+
+
 ## VGrid / Workgroup administration of Ownership/Membership
 VGrids/Workgroups are fundamentally user managed and all management of them should really be handled by the relevant _owner_ users. The creator of a VGrid/Workgroup automatically becomes owner and can therefore manage access from corresponding the VGrid/Workgroup administration page. 
 Documentation, data management initiatives and support need to clearly point that user responsibility out to always have users set up one or more co-owners to prevent loss of access in case the original owner leaves. 
