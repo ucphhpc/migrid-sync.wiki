@@ -1,4 +1,4 @@
 # Feedback & Contact
 Feel free to let us know about any issues you encounter or new features you would like to have added. We have limited development resources but will consider all such requests. You may use the **Issues** tab here for that purpose. Please _always_ describe what you tried to achieve and how the result differed and include sufficient details for us to try to reproduce any problems or bugs. This typically includes information about which operating system, browser or client you encountered the issue with. What version of the migrid software and perhaps docker-migrid the site runs and with which settings.
 
-In terms of feature requests we also welcome pull requests with a proof-of-concept or actual implementation along with the request. That will significantly improve the chances of such new features getting integrated.
+In terms of feature requests we also welcome pull requests with a proof-of-concept or actual implementation along with the request. That will significantly improve the chances of such new features getting integrated. Please refer to our help on [[contributing|ProjectContribution]] if you are a developer or make pull requests.
