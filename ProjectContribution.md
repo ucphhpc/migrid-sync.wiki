@@ -1,0 +1,4 @@
+# Project Contribution
+We're working on a [[coding style guide|CodingStyleGuide]] and an introduction to our [[automated testing|AutomatedTesting]] approach to help existing and future code contributors in getting their work integrated or adopted.
+
+We rely on pull requests with review for all such contributions, so please make your own clone of the code and work from there in order to contribute. If you are not a developer but have suggestions or requests you may still be able to help by [[requesting features or reporting bugs|UsingIssues]]. We cannot guarantee that they will be implemented or in what time frame but will evaluate all inquiries.
