@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The purpose of this page is to discuss aspects of the "philosophy" of automated testing - it is hoped that the discussion will serve as an ovreview of the aims of making use of auotmated testing techniques in our codebases and projects and what we can achieve doing so.
+The purpose of this page is to discuss aspects of the "philosophy" of automated testing - it is hoped that the discussion will serve as an overview of the aims of making use of automated testing techniques in our codebases and projects and what we can achieve doing so.
 
 ## Purpose
 
@@ -16,7 +16,7 @@ for different denominations of a system
 
 ## Forms of testing
 
-The most commonly thought of automated testing technique is unit testing. This is specifically concerned with various building blocks that are being altered, recomposed, added or removed. Unit testing is very much targetted at aiding the developer of software in its implementation.
+The most commonly thought of automated testing technique is unit testing. This is specifically concerned with various building blocks that are being altered, recomposed, added or removed. Unit testing is very much targeted at aiding the developer of software in its implementation.
 
 In order for the operation of a system at large to be correct we must be able to rely behaviour of the software components that are interfaced with. This leads to the somewhat central role for the testing of its constituent pieces. We refer to these pieces as units.
 
@@ -24,14 +24,14 @@ However, in building assurance we must also be concerned with the operation of l
 
 ### Testing of units
 
-The first thing of note is we purposefully use a generic term: "unit". This is a concious decision to avoid any lanugage or runtime specific terms, such as functions, modules, packages, libraries, etc to ensure that we do not equate a unit as being such or considering a unit to be of equivalent size to such an item, though in practice they may often be those things.
+The first thing of note is we purposefully use a generic term: "unit". This is a conscious decision to avoid any language or runtime specific terms, such as functions, modules, packages, libraries, etc to ensure that we do not equate a unit as being such or considering a unit to be of equivalent size to such an item, though in practice they may often be those things.
 
-A unit is thus a separable chunk of logic that can be tested in isolation. Such a definition is then necessarily impacted by concrete aspects of a codebase. Note also that the notion of a unit is independent of whether or not it is inerfaced with by direct or indirect call.
+A unit is thus a separable chunk of logic that can be tested in isolation. Such a definition is then necessarily impacted by concrete aspects of a codebase. Note also that the notion of a unit is independent of whether or not it is interfaced with by direct or indirect call.
 
-This also means that as developers of the software it is our task to define the boundaries of our units as part of process of authoring tests for them. This is criticial to maintainable test suites.
+This also means that as developers of the software it is our task to define the boundaries of our units as part of process of authoring tests for them. This is critical to maintainable test suites.
 
 <!--
-the software is desgine in a modullar fashin or whether or not the consumption occurs by direct call or otherwise. 
+the software is designed in a modular fashion or whether or not the consumption occurs by direct call or otherwise. 
 
 Unit tests the have a somewhat central role because larger software and the overall functionality it presents to users is generally a composition of units.
 -->
