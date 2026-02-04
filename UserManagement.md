@@ -180,7 +180,7 @@ To read a custom seed from file `seed.txt` with interval 60 for Gregory run:
 
 To reset the twofactor key using a random seed and default interval:
 ```bash
-~/mig/server/reset2fakey.py -v -i '/C=GB/ST=NA/L=NA/O=Trinity College/OU=NA/CN=Gregory Winter/emailAddress=winter@bio.example.edu'
+~/mig/server/reset2fakey.py -v -r -i '/C=GB/ST=NA/L=NA/O=Trinity College/OU=NA/CN=Gregory Winter/emailAddress=winter@bio.example.edu'
 ```
 
 
