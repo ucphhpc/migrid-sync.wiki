@@ -8,7 +8,7 @@ testing related items as it relates to the MiGrid codebase.
 
 Expectations around the level of testing for changes made to the system and
 how their criteria based upon the components affected are described
-[here](/CodeTestingGuide).
+[here](../CodeTestingGuide).
 
 ## Automated Testing
 

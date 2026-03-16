@@ -11,7 +11,7 @@ We recommend using draft PRs for work-in-progress and only toggle draft status o
 
 ## Testing of contributed changes
 
-We place emphasis on validating the changes we make before they reach end users. Please see the [Testing](Testing/TestingIndex.md) are of the wiki for more information.
+We place emphasis on validating the changes we make before they reach end users. Please see the [Testing](Testing/TestingIndex.md) area of the wiki for more information.
 
 ## Contributing as a non-developer
 
