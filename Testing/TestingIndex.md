@@ -20,3 +20,7 @@ both to the techniques and benefits they can devlier. The discussion serves
 as an introduction to the concepts and specifically those we will make use of
 and is suggested for an overview at a high-level. See
 [AutomatedTesting](AutomatedTesting).
+
+For those already familiar with automated testing and looking to exercise the
+code they are writing, we cover aspects of writing unit test within the MiGrid
+repository in a dedicated [practical unit testing guide](PracticalUnitTestingGuide).
