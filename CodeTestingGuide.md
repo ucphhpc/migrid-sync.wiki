@@ -7,11 +7,14 @@ When changes are made to central code paths or services e.g. in core modules or 
 
 Changes mandating more thorough testing include but are not limited to the following modules/scripts:
  * `mig/shared/base.py`
+ * `mig/shared/cgiscriptstub.py`
  * `mig/shared/configuration.py`
  * `mig/shared/fileio.py`
+ * `mig/shared/functional.py`
+ * `mig/shared/init.py`
  * `mig/shared/output.py`
- * `mig/shared/useradm.py`
  * `mig/shared/pwcrypto.py`
+ * `mig/shared/useradm.py`
  * `mig/shared/functionality/*.py`
  * `mig/wsgi-bin/migwsgi.py`
  * `mig/server/grid_*.py`
@@ -22,7 +25,7 @@ The same applies for the authentication-related PAM/NSS and C-extension modules 
  * `mig/src/libnss-mig/*`
  * `mig/src/include/auth/*`
 
-Addition of new stand-alone functions to said modules _may_ be acceptable with limited testing, but that should always be agreed with the maintainers if so. We have also added the _battle-tested_ label to help reviewers quickly identify whether such testing was already done.
+Addition of new stand-alone functions to said modules _may_ be acceptable with limited testing, but that should always be agreed with the maintainers if so. We have also added the _battle-tested_ label to help reviewers quickly identify whether such testing was already done. The _WiP_ label similarly may be useful to differentiate between merge candidates and work-in-progress during reviews.
 
 ## Unit Testing
 New code should generally also come with basic unit tests as described on [automated testing](AutomatedTesting) to exercise and verify the code correctness. These unit tests are also run as part of the automatic CI mentioned above.
