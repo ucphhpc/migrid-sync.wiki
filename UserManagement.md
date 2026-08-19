@@ -5,6 +5,8 @@ Most commands mentioned here come with a simple built-in help, which can be invo
 
 Please note that some of these commands are also exposed through the Server Admin interface on the site web pages for convenience. Site operators are defined with the `admin_list` variable in `MiGserver.conf` and can add and use that _App_ on their site pages.
 
+![ERDA signup process](https://github.com/ucphhpc/migrid-user-docs/blob/main/docs/images/ERDA-signup-process-nontransparent.png)
+
 ## Create User
 MiGrid includes a `createuser.py` script to create MiG users interactively or using saved account requests from the _reqcert_ or _reqoid_ web interfaces. Basically it creates the user in `state/user_db_home/MiG-users.db` and initializes all the user-specific sub-directories and files in `~/state/`.
 The actual command to use is included in the site operator notification email triggered on account requests and for an openid request could be something like:
