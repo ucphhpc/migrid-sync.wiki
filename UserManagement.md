@@ -1,5 +1,5 @@
 # MiG User Management
-This is a collection of notes about MiG user management for use on existing MiGrid sites hosted at UCPH and but it should apply to any systems using the migrid software. Most facility scripts are available in the `mig/server/` directory of the migrid source code checkout, which is typically installed in `/home/mig/mig/server` natively or containerized on those systems.
+This is a collection of notes about MiG user management for use on existing MiGrid sites hosted at UCPH but it should apply to any systems using the migrid software. Most facility scripts are available in the `mig/server/` directory of the migrid source code checkout, which is typically installed in `/home/mig/mig/server` natively or in the `migrid` container on those systems.
 
 Most commands mentioned here come with a simple built-in help, which can be invoked with the `-h` flag.
 
