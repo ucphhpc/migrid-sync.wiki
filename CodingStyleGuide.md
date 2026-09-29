@@ -8,12 +8,14 @@ Extremely simple functions where the name says it all _can_ be excused from this
 
 We generally aim for line length of at most 80 characters to ease readability in most editors, no matter if they run locally or in a shell on remote systems. The formatting and linting tools we rely on typically have a specific flag or setting to keep with that choice.
 
-One can optionally use the `black` format helper to follow a style compatible with most of our style rules, but then it's needed to tell it to adjust line length and adjust module imports to our hanging indents afterwards, as black itself takes the firm stance of not allowing such style tweaking. Still, this adjustment is easy to do with the `isort` utility after running black.
-
-As an example on can do that for the `mig/lib/janitor.py` module with:
+We integrate style and format helpers using the `black` and `isort` helpers to follow a style compatible with most of our style rules. Similarly linting is covered there through `pylint` and `ruff`. We may tune or add additional checks in the future.
+As an example on can format the `mig/lib/janitor.py` module with:
 ```
-black --line-length=80 mig/lib/janitor.py
-python3 -m isort mig/lib/janitor.py -m=HANGING_INDENT --line-length=80
+make format-python LINT_ENFORCE_DIRS=mig/lib/janitor.py
+```
+and check it for obvious errors and other issues with
+```
+make lint-python LINT_ENFORCE_DIRS=mig/lib/janitor.py
 ```
 
-Other helpers for checking coding style include `pylint` and `flake8`. They tend to be somewhat too verbose with the default settings so one might want to filter warnings as we do in our Github [sanity check](https://github.com/ucphhpc/migrid-sync/blob/next/.github/workflows/python-sanity-check.yml) and [stylecheck](https://github.com/ucphhpc/migrid-sync/blob/next/.github/workflows/python-stylecheck.yml) actions.
+In the past we relied on coding style tools like `pylint` and `flake8`. They tend to be somewhat too verbose with the default settings so one might want to filter warnings as we do in our Github [sanity check](https://github.com/ucphhpc/migrid-sync/blob/next/.github/workflows/python-sanity-check.yml) and [stylecheck](https://github.com/ucphhpc/migrid-sync/blob/next/.github/workflows/python-stylecheck.yml) actions. We will eventually move towards using only the make targets in the Github actions, too.
