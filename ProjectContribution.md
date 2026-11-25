@@ -1,6 +1,6 @@
 # Project Contribution
 
-We're working on a [[coding style guide|CodingStyleGuide]] and an introduction to our [[automated testing|AutomatedTesting]] approach to help existing and future code contributors in getting their work integrated or adopted.
+We're working on a [[coding style guide|CodingStyleGuide]] and an introduction to our [[automated testing|AutomatedTesting]] approach to help existing and future code contributors in getting their work integrated or adopted. Please also carefully read about [[coding security|CodingSecurity]] if you want to contribute with code.
 
 We rely on pull requests with review for all such contributions, so please make your own clone of the code and work from there in order to contribute. 
 * New and experimental features generally **must** be implemented in a way to reduce security risks and avoid interference with existing components. New services and experimental functions should be disabled by default and only explicitly enabled e.g. through configuration settings with a clear description.
